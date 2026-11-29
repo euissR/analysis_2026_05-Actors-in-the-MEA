@@ -79,7 +79,7 @@ const GEO_SHORT = {
 
 // sources: editors' revision, November 2026
 const SRC_FDI =
-  "IMF, ‘Direct Investment Positions by Counterpart Economy’; World Bank, World Development Indicators. Figures show average year-end net inward FDI stocks, in current USD, attributed to immediate rather than ultimate investors. Official host data is used where available, otherwise counterpart-derived estimates; positions are averaged over observed years. * 2022–2024: eight economies switch from official to counterpart-derived data in 2023 or 2024, so changes should be interpreted cautiously. In particular, Gulf positions may be understated due to reporting gaps. For details see methodological note.";
+  "IMF, ‘Direct Investment Positions by Counterpart Economy’; World Bank, World Development Indicators. Figures show average year-end net inward FDI stocks, in current USD, attributed to immediate rather than ultimate investors. Official host data are used where available, otherwise counterpart-derived estimates; positions are averaged over observed years. * 2022–2024: eight economies switch from official to counterpart-derived data in 2023 or 2024, so changes should be interpreted cautiously. In particular, Gulf positions may be understated due to reporting gaps. For details see methodological note.";
 const SRC_NETODA =
   "OECD Development Assistance Committee, DAC2A, DAC2B, DAC3A databases. Figures show net ODA disbursements, summed over 2019–2021 and 2022–2024, in constant 2024 USD. Africa totals exclude Saint Helena but include regional and unspecified allocations. Europe comprises the EU27 and EU institutions; ‘Other bilateral’ covers 13 additional donors, including the UK, Canada, Norway and Switzerland. For details see methodological note.";
 const SRC_GROSS =
@@ -96,18 +96,103 @@ const SRC_DEBTFLOWS =
   "Data: World Bank, ‘International Debt Statistics’. Figures show annual bilateral loan disbursements minus principal repayments, averaged over each three-year period, in current USD. Negative values indicate that repayments to a creditor exceeded new lending from that creditor. Unlike debt stocks, these figures measure financing flows. For details see methodological note.";
 const SRC_DEBTTERMS =
   "Data: World Bank, ‘International Debt Statistics’. Monetary values are in current USD. Concessional debt is defined as having an original grant element of at least 35%. Incomplete reporting limits comparability across creditors. Recorded debt amounts may understate actual portfolios, while concessional shares may not represent creditors’ full lending portfolios.";
-const FDI_GEO_LABELS = { Africa: "Africa (54 economies)", "Africa excl. Mauritius": "Africa excl. Mauritius (53)" };
-const FDI_GEO_SHORT = { Africa: "All of Africa", "Africa excl. Mauritius": "Excluding Mauritius" };
+const FDI_GEO_LABELS = {
+  Africa: "Africa (54 economies)",
+  "Africa excl. Mauritius": "Africa excl. Mauritius (53)",
+};
+const FDI_GEO_SHORT = {
+  Africa: "All of Africa",
+  "Africa excl. Mauritius": "Excluding Mauritius",
+};
 // economies highlighted on the map (from the workbook, tab visual_detail; printed by invest_2 fdi_af.R)
-const OVER_HALF = ["EGY", "MAR", "ETH", "AGO", "COD", "UGA", "CMR", "TUN", "LBY", "GAB", "TCD", "NER", "COG", "SOM", "MRT", "CPV", "STP", "ERI"]; // 18
-const EU_LED = ["NGA", "EGY", "ZAF", "DZA", "MAR", "KEN", "AGO", "CIV", "GHA", "TZA", "UGA", "CMR", "TUN", "LBY", "SEN", "ZMB", "BFA", "GAB", "BWA", "BEN", "MDG", "COG", "RWA", "GNQ", "MWI", "MRT", "TGO", "SLE", "LBR", "CAF", "CPV", "GMB", "SYC", "GNB", "STP"]; // 35
-const CHN_LED = ["ETH", "COD", "ZWE", "MLI", "GIN", "TCD", "NER", "NAM", "DJI", "BDI", "LSO", "COM", "ERI"]; // 13
+const OVER_HALF = [
+  "EGY",
+  "MAR",
+  "ETH",
+  "AGO",
+  "COD",
+  "UGA",
+  "CMR",
+  "TUN",
+  "LBY",
+  "GAB",
+  "TCD",
+  "NER",
+  "COG",
+  "SOM",
+  "MRT",
+  "CPV",
+  "STP",
+  "ERI",
+]; // 18
+const EU_LED = [
+  "NGA",
+  "EGY",
+  "ZAF",
+  "DZA",
+  "MAR",
+  "KEN",
+  "AGO",
+  "CIV",
+  "GHA",
+  "TZA",
+  "UGA",
+  "CMR",
+  "TUN",
+  "LBY",
+  "SEN",
+  "ZMB",
+  "BFA",
+  "GAB",
+  "BWA",
+  "BEN",
+  "MDG",
+  "COG",
+  "RWA",
+  "GNQ",
+  "MWI",
+  "MRT",
+  "TGO",
+  "SLE",
+  "LBR",
+  "CAF",
+  "CPV",
+  "GMB",
+  "SYC",
+  "GNB",
+  "STP",
+]; // 35
+const CHN_LED = [
+  "ETH",
+  "COD",
+  "ZWE",
+  "MLI",
+  "GIN",
+  "TCD",
+  "NER",
+  "NAM",
+  "DJI",
+  "BDI",
+  "LSO",
+  "COM",
+  "ERI",
+]; // 13
 
 const ODA_ACTORS = ["EU", "USA", "SAU", "JPN", "KOR", "ARE", "QAT", "TUR"];
 // drawn for context, already included in the donor aggregate (invest_1_context): never added to any total
 const ODA_CONTEXT = ["KWT", "other"];
 const ODA_LABELS = { EU: "Europe", KWT: "Kuwait", other: "Other bilateral" };
-const DEBT_ACTORS = ["CHN", "EU", "GCC", "JPN", "IND", "RUS", "KOR", "USA", "TUR"];
+const DEBT_ACTORS = [
+  "CHN",
+  "EU",
+  "GCC",
+  "JPN",
+  "IND",
+  "RUS",
+  "KOR",
+  "USA",
+  "TUR",
+];
 
 const sum = (a, f) => a.reduce((s, r) => s + +f(r), 0);
 
@@ -171,7 +256,13 @@ export default {
           id: "scale",
           title: "Scale*",
           subtitle: "% of recorded African inward stock",
-          segments: [{ column: "scale_pct", label: "Share of African inward stock", color: "actor" }],
+          segments: [
+            {
+              column: "scale_pct",
+              label: "Share of African inward stock",
+              color: "actor",
+            },
+          ],
           format: "pct",
         },
         {
@@ -179,8 +270,16 @@ export default {
           title: "Concentration*",
           subtitle: "three largest hosts, % of investor’s African FDI stock",
           segments: [
-            { column: "conc_mauritius_pct", label: "of which Mauritius", color: "light" },
-            { column: "conc_other_pct", label: "other top-3 hosts", color: "actor" },
+            {
+              column: "conc_mauritius_pct",
+              label: "of which Mauritius",
+              color: "light",
+            },
+            {
+              column: "conc_other_pct",
+              label: "other top-3 hosts",
+              color: "actor",
+            },
           ],
           domain: [0, 100],
           format: "pct",
@@ -189,7 +288,13 @@ export default {
           id: "gdp",
           title: "GDP-weighted share*",
           subtitle: "average share of host FDI stock, weighted by host GDP",
-          segments: [{ column: "gdp_weighted_pct", label: "GDP-weighted investor share", color: "actor" }],
+          segments: [
+            {
+              column: "gdp_weighted_pct",
+              label: "GDP-weighted investor share",
+              color: "actor",
+            },
+          ],
           format: "pct",
         },
       ],
@@ -207,7 +312,8 @@ export default {
       actors: [...ODA_ACTORS, ...ODA_CONTEXT],
       labels: ODA_LABELS,
       title: "Net official development assistance to Africa",
-      subtitle: "Net ODA, total over three years, $ billion at constant 2024 prices",
+      subtitle:
+        "Net ODA, total over three years, $ billion at constant 2024 prices",
       source: SRC_NETODA,
     },
 
@@ -247,16 +353,32 @@ export default {
       rows: ["Africa", ...FIVE],
       rowLabels: GEO_SHORT,
       title: "China’s official finance commitments to Africa",
-      subtitle: "Adjusted commitments 2019–2023, $ billion at constant 2023 prices. Commitments, not disbursements: not comparable with the OECD figures.",
+      subtitle:
+        "Adjusted commitments 2019–2023, $ billion at constant 2023 prices. Commitments, not disbursements: not comparable with the OECD figures.",
       source: SRC_CHINA,
       panels: [
         {
           id: "china",
           title: "2019–2023",
           segments: [
-            { column: "oda_like_usd_bn", label: "ODA-like", color: "CHN", opacity: 1 },
-            { column: "oof_like_usd_bn", label: "OOF-like", color: "CHN", opacity: 0.55 },
-            { column: "vague_usd_bn", label: "Vague (ODA or OOF)", color: "CHN", opacity: 0.25 },
+            {
+              column: "oda_like_usd_bn",
+              label: "ODA-like",
+              color: "CHN",
+              opacity: 1,
+            },
+            {
+              column: "oof_like_usd_bn",
+              label: "OOF-like",
+              color: "CHN",
+              opacity: 0.55,
+            },
+            {
+              column: "vague_usd_bn",
+              label: "Vague (ODA or OOF)",
+              color: "CHN",
+              opacity: 0.25,
+            },
           ],
           format: "bn",
         },
@@ -275,7 +397,8 @@ export default {
       rowKey: "actor",
       rows: ["EU", "USA", "JPN", "KOR", "ARE", "QAT", "TUR", "CHN"],
       rowLabels: { EU: "Europe", CHN: "China*" },
-      title: "How do external actors distribute official finance across Africa?",
+      title:
+        "How do external actors distribute official finance across Africa?",
       subtitle:
         "Share of each actor’s country-coded gross official finance by subregion, 2022–2024, %. * For China, the share of AidData commitments, 2019–2023.",
       source: SRC_GEO,
@@ -284,22 +407,43 @@ export default {
         const out = [];
         const byActor = {};
         rows
-          .filter((r) => r.period === P2 && FIVE.includes(r.geo) && r.gross_usd_bn !== "")
+          .filter(
+            (r) =>
+              r.period === P2 && FIVE.includes(r.geo) && r.gross_usd_bn !== "",
+          )
           .forEach((r) => (byActor[r.actor] ??= []).push(r));
         Object.entries(byActor).forEach(([actor, rs]) => {
           const tot = sum(rs, (r) => r.gross_usd_bn);
-          rs.forEach((r) => out.push({ actor, geo: r.geo, share_pct: tot ? (+r.gross_usd_bn / tot) * 100 : "" }));
+          rs.forEach((r) =>
+            out.push({
+              actor,
+              geo: r.geo,
+              share_pct: tot ? (+r.gross_usd_bn / tot) * 100 : "",
+            }),
+          );
         });
         const cn = extra.china.filter((r) => FIVE.includes(r.geo));
         const ctot = sum(cn, (r) => r.total_usd_bn);
-        cn.forEach((r) => out.push({ actor: "CHN", geo: r.geo, share_pct: (+r.total_usd_bn / ctot) * 100 }));
+        cn.forEach((r) =>
+          out.push({
+            actor: "CHN",
+            geo: r.geo,
+            share_pct: (+r.total_usd_bn / ctot) * 100,
+          }),
+        );
         return out;
       },
       panels: FIVE.map((g) => ({
         id: g,
         title: GEO_SHORT[g],
         where: { geo: g },
-        segments: [{ column: "share_pct", label: "Share of own finance", color: "actor" }],
+        segments: [
+          {
+            column: "share_pct",
+            label: "Share of own finance",
+            color: "actor",
+          },
+        ],
         domain: [0, 60],
         format: "pct0",
       })),
@@ -310,9 +454,14 @@ export default {
       data: "invest_1_context",
       rowKey: "group",
       rows: ["donors", "multilateral", "all"],
-      rowLabels: { donors: "Donors*", multilateral: "Multilateral", all: "All official" },
+      rowLabels: {
+        donors: "Donors*",
+        multilateral: "Multilateral",
+        all: "All official",
+      },
       title: "Gross official finance to Africa, by type of provider",
-      subtitle: "Three-year totals, $ billion at constant 2024 prices. *Sovereign donors plus EU institutions.",
+      subtitle:
+        "Three-year totals, $ billion at constant 2024 prices. *Sovereign donors plus EU institutions.",
       source: SRC_CONTEXT,
       panels: [P1, P2].map((p) => ({
         id: p,
@@ -376,7 +525,8 @@ export default {
       yShort: "Concessional share",
       xShort: "Net flows 2022–2024, $ billion a year",
       title: "Africa’s bilateral creditors: terms and direction of lending",
-      subtitle: "Net flows, concessional share and debt outstanding of each creditor",
+      subtitle:
+        "Net flows, concessional share and debt outstanding of each creditor",
       source: SRC_DEBTTERMS,
     },
   },
@@ -392,7 +542,10 @@ export default {
           "Gulf positions should be treated as lower bounds: only Kuwait, of the six Gulf states, reports outward positions to the IMF, leaving other bilateral relationships observable only where the African host reports them.",
       },
     },
-    fdi_scale_stable: { chart: "fdiscale", state: { highlight: ["USA", "CHN"] } },
+    fdi_scale_stable: {
+      chart: "fdiscale",
+      state: { highlight: ["USA", "CHN"] },
+    },
     fdi_conc: {
       chart: "fdimap",
       state: {
@@ -430,7 +583,10 @@ export default {
           "Gulf positions should be treated as lower bounds because most Gulf states do not report outward positions to the IMF, leaving some bilateral relationships observable only where the African host reports them.",
       },
     },
-    fdi_us: { chart: "fdimap", state: { measure: "fdi", actor: "USA", labels: ["EGY", "DZA", "MUS"] } },
+    fdi_us: {
+      chart: "fdimap",
+      state: { measure: "fdi", actor: "USA", labels: ["EGY", "DZA", "MUS"] },
+    },
 
     // ── ECON 3.1: official development finance ──────────────────────────────
     oda_europe: { chart: "netoda", state: { highlight: ["EU", "USA", "SAU"] } },

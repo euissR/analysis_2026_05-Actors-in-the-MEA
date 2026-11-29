@@ -97,7 +97,7 @@ export default {
         bases: "mil_2_bases_{suffix}",
         pts: "mil_{suffix}_countries",
       },
-      title: "Foreign military presence in Africa (2025)",
+      title: "Foreign military presence in Africa",
       subtitle: (s) => {
         const parts = [];
         if (s.types?.length) parts.push("personnel deployed in 2025 (spikes)");

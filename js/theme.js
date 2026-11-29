@@ -1,5 +1,13 @@
 // theme.js: EUISS palette and shared chart settings
 
+import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
+
+// thousands separator: non-breaking space, so a number never wraps ("1 234 567"); decimal point stays "."
+export const THOUSANDS = "\u00A0";
+
+// every d3.format(",...") in the project uses this locale (same d3 module instance as the charts)
+d3.formatDefaultLocale({ decimal: ".", thousands: THOUSANDS, grouping: [3], currency: ["", ""] });
+
 export const theme = {
   // palette
   teal: "#309ebe",

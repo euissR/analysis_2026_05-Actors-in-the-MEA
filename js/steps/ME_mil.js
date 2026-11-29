@@ -83,7 +83,7 @@ export default {
         const text = parts.join(" and ");
         return text.charAt(0).toUpperCase() + text.slice(1);
       },
-      source: "Data: IISS, The Military Balance 2026",
+      source: "Data: IISS, <i>The Military Balance 2026</i>",
       allLabel: "All actors",
       keyBases: "Military base (colour: actor)",
       spikeK: 0.01, // the Gulf deployments are 2-3 times the African ones

@@ -88,7 +88,7 @@ const SOURCE =
 
 // footnotes: one per product basket (editors' revision, November 2026)
 const FN_GREEN =
-  "Trade in green energy products is approximated using five six-digit HS 2012 codes covering wind turbines, solar photovoltaic products and liquid biofuels, based on Eurostat’s product groups. For details see methodological note.";
+  "Trade in green energy products is approximated using five six-digit HS2012 codes covering wind turbines, solar photovoltaic products and liquid biofuels, based on Eurostat’s product groups. For details see methodological note.";
 const FN_HITECH =
   "High-tech products follow Eurostat’s definition and use the high-tech aggregation under SITC Revision 4. The list is based on the OECD definition and covers technical products whose manufacture involves high R&D intensity. For details see methodological note.";
 const FN_PHARMA =

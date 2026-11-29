@@ -63,7 +63,7 @@ const SOURCE =
 
 // footnotes: one per product basket (editors' revision, November 2026; same wording as AF_trade.js)
 const FN_GREEN =
-  "Trade in green energy products is approximated using five six-digit HS 2012 codes covering wind turbines, solar photovoltaic products and liquid biofuels, based on Eurostat’s product groups. For details see methodological note.";
+  "Trade in green energy products is approximated using five six-digit HS2012 codes covering wind turbines, solar photovoltaic products and liquid biofuels, based on Eurostat’s product groups. For details see methodological note.";
 const FN_HITECH =
   "High-tech products follow Eurostat’s definition and use the high-tech aggregation under SITC Revision 4. The list is based on the OECD definition and covers technical products whose manufacture involves high R&D intensity. For details see methodological note.";
 const FN_PHARMA =
@@ -155,7 +155,9 @@ export default {
             ? `Average annual ${dir} each actor, $ billion`
             : `Share of ${dir} each actor, %`;
         const tot =
-          s.measure === "value_usd_bn" && !(s.geos?.length > 1) && Number.isFinite(info.total[0])
+          s.measure === "value_usd_bn" &&
+          !(s.geos?.length > 1) &&
+          Number.isFinite(info.total[0])
             ? ` (all partners: ${info.total[0].toFixed(1)} → ${info.total[1].toFixed(1)})`
             : "";
         return `${base}${tot}`;
@@ -174,13 +176,19 @@ export default {
       part: "Israel",
       partLabel: "Israel",
       restLabel: "Rest of the region",
-      title: "Two-way high-tech trade with the region, 2022–2024 average, $ billion",
+      title:
+        "Two-way high-tech trade with the region, 2022–2024 average, $ billion",
       subtitle: "",
       note: "Percentages give Israel’s share of each flow.",
       source: SOURCE,
       rows: [
         { id: "EU", actors: ["EU"] },
-        { id: "intra", label: "Intra-region", actors: ["GCC", "ISR"], part: ["GCC"] },
+        {
+          id: "intra",
+          label: "Intra-region",
+          actors: ["GCC", "ISR"],
+          part: ["GCC"],
+        },
         { id: "CHN", actors: ["CHN"] },
         { id: "USA", actors: ["USA"] },
         { id: "IND", actors: ["IND"] },
@@ -219,10 +227,17 @@ export default {
     },
 
     // ── ECON 1.3, 1.4: balances ─────────────────────────────────────────────
-    bal_intro: { chart: "balances", state: { highlight: ["EU", "TUR", "CHN"] } },
+    bal_intro: {
+      chart: "balances",
+      state: { highlight: ["EU", "TUR", "CHN"] },
+    },
     bal_groups: {
       chart: "balances",
-      state: { geos: [HI, LMI], highlight: ["EU", "USA", "TUR"], footnote: PAL },
+      state: {
+        geos: [HI, LMI],
+        highlight: ["EU", "USA", "TUR"],
+        footnote: PAL,
+      },
     },
     pro_intro: { chart: "balances", state: { highlight: ["CHN", "EU"] } },
 
@@ -237,7 +252,12 @@ export default {
     },
     gre_hi: {
       chart: "products",
-      state: { product: "green", geos: [HI], highlight: ["CHN", "EU"], footnote: FN_GREEN },
+      state: {
+        product: "green",
+        geos: [HI],
+        highlight: ["CHN", "EU"],
+        footnote: FN_GREEN,
+      },
     },
     gre_gulf: {
       chart: "products",
@@ -252,11 +272,21 @@ export default {
     },
     gre_lmi: {
       chart: "products",
-      state: { product: "green", geos: [LMI], highlight: ["CHN", "EU"], footnote: FN_GREEN },
+      state: {
+        product: "green",
+        geos: [LMI],
+        highlight: ["CHN", "EU"],
+        footnote: FN_GREEN,
+      },
     },
     gre_total: {
       chart: "products",
-      state: { product: "green", measure: "value_usd_bn", highlight: ["CHN"], footnote: FN_GREEN },
+      state: {
+        product: "green",
+        measure: "value_usd_bn",
+        highlight: ["CHN"],
+        footnote: FN_GREEN,
+      },
     },
 
     // ── ECON 2.2: high-tech ─────────────────────────────────────────────────
@@ -321,17 +351,34 @@ export default {
     },
     agri_isr: {
       chart: "products",
-      state: { product: "agri", flow: "imports", geos: ["Israel"], highlight: ["EU"], footnote: FN_AGRI },
+      state: {
+        product: "agri",
+        flow: "imports",
+        geos: ["Israel"],
+        highlight: ["EU"],
+        footnote: FN_AGRI,
+      },
     },
     agri_def: {
       chart: "products",
-      state: { product: "agri", flow: "imports", measure: "value_usd_bn", highlight: ["EU"], footnote: FN_AGRI },
+      state: {
+        product: "agri",
+        flow: "imports",
+        measure: "value_usd_bn",
+        highlight: ["EU"],
+        footnote: FN_AGRI,
+      },
     },
 
     // ── ECON 2.5: cereals ───────────────────────────────────────────────────
     cer_intro: {
       chart: "products",
-      state: { product: "cereals", geos: [HI, LMI], highlight: ["IND"], footnote: FN_CEREALS },
+      state: {
+        product: "cereals",
+        geos: [HI, LMI],
+        highlight: ["IND"],
+        footnote: FN_CEREALS,
+      },
     },
     cer_rus: {
       chart: "products",

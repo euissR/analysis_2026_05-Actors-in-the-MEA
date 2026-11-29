@@ -108,7 +108,7 @@ const FN14 =
   "* These concentrations may partly reflect dual citizenship; historical migration patterns and diaspora ties may also play a role.";
 const FN15 =
   "* Afrobarometer, round 10 (2024/2025), 38 countries. Share of respondents rating the influence of each actor as positive (very or somewhat), negative (very or somewhat), neither, or who don’t know or refused to answer. Means of country values; the former colonial power is rated in 37 countries.";
-const FN_ETH = "2015 level shown (54 628); 2024: 26 824. " + FN13;
+const FN_ETH = "2015 level shown (54\u00A0628); 2024: 26\u00A0824. " + FN13;
 
 // dot sizes compare across the two maps: the same value gets the same radius (21 = member states with any presence, the largest count)
 const DOT_MAX = 42;
@@ -358,7 +358,7 @@ export default {
       title: "Migrants from Africa in the external actors",
       subtitle: (s, period) =>
         `Stock of migrants by region of origin (left) and host actor (right), ${period}`,
-      source: "UN DESA, International Migrant Stock 2024.",
+      source: "UN DESA, 'International Migrant Stock 2024'",
       unit: "Migrants (stock, mid-year)",
       tipLabel: "Migrants",
       reverse: true,
@@ -380,7 +380,7 @@ export default {
       title: "Migrants from the external actors in Africa",
       subtitle: (s, period) =>
         `Stock of migrants by actor of origin (left) and African ${s.depth === "country" ? "country" : "region"} of residence (right), ${period}`,
-      source: "UN DESA, International Migrant Stock 2024.",
+      source: "UN DESA, 'International Migrant Stock 2024'",
       unit: "Migrants (stock, mid-year)",
       tipLabel: "Migrants",
       defaultPeriod: "p2",

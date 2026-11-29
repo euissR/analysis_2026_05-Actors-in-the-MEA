@@ -50,10 +50,11 @@
 
 const SRC =
   "Data: World Bank, Private Participation in Infrastructure Database; World Bank, Contract Awards in Investment Project Financing (since FY2020).";
-const SRC_SHARES = `${SRC} Sponsors and contractors are identified using different datasets, periods and denominators; their shares are not directly comparable. For details see methodological note. *Regional includes other Middle Eastern and Gulf actors. Contract-award data cover July 2019–December 2024.`;
+const SRC_SHARES = `${SRC}`;
 
 // footnotes (editors' revision, November 2026)
-const FN_REG = "*Regional includes other Middle Eastern and Gulf actors.";
+const FN_REG =
+  "Sponsors and contractors are identified using different datasets, periods and denominators; their shares are not directly comparable. For details see methodological note. Regional includes other Middle Eastern and Gulf actors. Contract-award data cover July 2019–December 2024.";
 const FN_PRO = `PPI shares reflect foreign sponsor stakes, not project value; contract-award shares reflect award value in World Bank-financed projects (July 2019–December 2024). The broader procurement category includes goods and services, not just construction. Suppliers are classified by country of registration, not ownership; subcontractors are excluded. For details see methodological note. ${FN_REG}`;
 const FN_PPI = `Sponsor shares are based on attributed foreign stakes in PPI arrangements recorded as active and reaching financial closure in 2000–2024. ‘Active’ reflects the database classification, not necessarily current operation. For details see methodological note. ${FN_REG}`;
 const FN_CONC_PPI =
@@ -82,8 +83,17 @@ export default {
           subtitle:
             "Share of attributed foreign sponsor stakes, active arrangements with financial closure in 2000–2024",
           segments: [
-            { column: "ppi_a_pct", label: "Share (Gulf row: UAE)", color: "actor" },
-            { column: "ppi_b_pct", label: "Other Gulf states", color: "actor", opacity: 0.45 },
+            {
+              column: "ppi_a_pct",
+              label: "Share (Gulf row: UAE)",
+              color: "actor",
+            },
+            {
+              column: "ppi_b_pct",
+              label: "Other Gulf states",
+              color: "actor",
+              opacity: 0.45,
+            },
           ],
           domain: [0, 50],
           format: "pct",
@@ -94,8 +104,17 @@ export default {
           subtitle:
             "Share of identified non-domestic infrastructure-related award value, July 2019–December 2024",
           segments: [
-            { column: "broad_a_pct", label: "Infrastructure-related awards (Gulf row: UAE)", color: "actor" },
-            { column: "broad_b_pct", label: "Other Gulf states", color: "actor", opacity: 0.45 },
+            {
+              column: "broad_a_pct",
+              label: "Infrastructure-related awards (Gulf row: UAE)",
+              color: "actor",
+            },
+            {
+              column: "broad_b_pct",
+              label: "Other Gulf states",
+              color: "actor",
+              opacity: 0.45,
+            },
           ],
           dot: { column: "works_pct", label: "Works awards only" },
           domain: [0, 50],
@@ -115,7 +134,12 @@ export default {
       data: "infra_2_concentration",
       rowKey: "row",
       rows: ["all", "EU", "GCC", "TUR"],
-      rowLabels: { all: "All foreign\nactors", EU: "EU27", GCC: "Gulf", TUR: "Türkiye" },
+      rowLabels: {
+        all: "All foreign\nactors",
+        EU: "EU27",
+        GCC: "Gulf",
+        TUR: "Türkiye",
+      },
       rowColors: { all: "#333333" },
       prepare: ({ rows }) => {
         const by = new Map();
@@ -135,7 +159,9 @@ export default {
           title: "PPI sponsors: Jordan",
           subtitle:
             "Jordan’s share of attributed foreign sponsor stakes, active arrangements with financial closure in 2000–2024",
-          segments: [{ column: "ppi_pct", label: "Jordan’s share", color: "actor" }],
+          segments: [
+            { column: "ppi_pct", label: "Jordan’s share", color: "actor" },
+          ],
           domain: [0, 100],
           format: "pct",
         },
@@ -144,8 +170,17 @@ export default {
           title: "Procurement: Iraq",
           subtitle:
             "Iraq’s share of identified non-domestic infrastructure-related award value, July 2019–December 2024. Dot and brackets: works awards only",
-          segments: [{ column: "broad_pct", label: "Iraq’s share, all awards", color: "actor" }],
-          dot: { column: "works_pct", label: "Iraq’s share, works awards only" },
+          segments: [
+            {
+              column: "broad_pct",
+              label: "Iraq’s share, all awards",
+              color: "actor",
+            },
+          ],
+          dot: {
+            column: "works_pct",
+            label: "Iraq’s share, works awards only",
+          },
           domain: [0, 100],
           format: "pct",
         },
@@ -166,7 +201,12 @@ export default {
     },
     pro_works: {
       chart: "shares",
-      state: { panels: ["proc"], dots: true, highlight: ["TUR"], footnote: FN_PRO },
+      state: {
+        panels: ["proc"],
+        dots: true,
+        highlight: ["TUR"],
+        footnote: FN_PRO,
+      },
     },
 
     // ── private participation in infrastructure ─────────────────────────────
