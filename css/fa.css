@@ -145,12 +145,10 @@ body {
   color: var(--fa-muted);
 }
 
-.fa-footnote {
-  white-space: pre-line;
-}
-
+.fa-footnote,
 .fa-credit {
   white-space: pre-line;
+  line-height: 1.3;
 }
 
 /* ── legend: actor tiles ────────────────────────────────────────────────── */
@@ -356,13 +354,11 @@ body {
     white-space: normal;
   }
 
-  .fa-footnote {
-  white-space: pre-line;
-}
-
-.fa-credit {
-  white-space: pre-line;
-}
+  .fa-footnote,
+  .fa-credit {
+    white-space: pre-line;
+    line-height: 1.3;
+  }
 
 }
 
