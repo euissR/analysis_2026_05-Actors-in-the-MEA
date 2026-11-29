@@ -4,7 +4,8 @@
 //
 // Where pages live:
 //   dev  (localhost, github.io): files next to the current page, index_{chapter}_{region}.html
-//   prod (Drupal):               PROD_ROOT/{region slug}/{chapter slug}
+//   prod (Drupal):               PROD_ROOT-{region slug}-{chapter slug}
+//                                e.g. /publications/analysis/levers-influence-africa-talking-power
 
 export const PROD_ROOT = "/publications/analysis/levers-influence";
 export const TITLE = "Levers of influence";
@@ -16,7 +17,7 @@ const isDev =
 // region code (data-region) -> name and Drupal slug
 export const REGION_NAV = {
   AF: { name: "Africa", slug: "africa" },
-  ME: { name: "Middle East and the Gulf", slug: "middle-east-gulf" },
+  ME: { name: "Middle East and the Gulf", slug: "middle-east-and-gulf" },
 };
 
 // chapter id (data-chapter) -> card title, subtitle and Drupal slug
@@ -24,32 +25,32 @@ export const CHAPTERS = {
   dipl: {
     title: "Talking power",
     subtitle: "Diplomatic ties and political influence",
-    slug: "diplomacy",
+    slug: "talking-power",
   },
   soft: {
     title: "Shaping perceptions",
     subtitle: "Cooperation, people and culture",
-    slug: "soft-power",
+    slug: "shaping-perceptions",
   },
   trade: {
     title: "Competing for markets",
     subtitle: "Trade and commercial ties",
-    slug: "trade",
+    slug: "competing-markets",
   },
   invest: {
     title: "Financing influence",
     subtitle: "Investment, aid and debt",
-    slug: "finance",
+    slug: "financing-influence",
   },
   infra: {
     title: "Anchoring ties",
     subtitle: "Infrastructure and construction",
-    slug: "infrastructure",
+    slug: "anchoring-ties",
   },
   mil: {
     title: "Securing interests",
     subtitle: "Military engagement",
-    slug: "military",
+    slug: "securing-interests",
   },
 };
 
@@ -67,7 +68,7 @@ export const PAGES = {
   methodology: {
     title: "Methodological notes",
     dev: "index_methodology.html",
-    slug: "/methodology",
+    slug: "-methodology",
   },
 };
 
@@ -79,5 +80,5 @@ export function pageHref(key, hash = "") {
 export function chapterHref(region, id) {
   return isDev
     ? `index_${id}_${region.toLowerCase()}.html`
-    : `${PROD_ROOT}/${REGION_NAV[region].slug}/${CHAPTERS[id].slug}`;
+    : `${PROD_ROOT}-${REGION_NAV[region].slug}-${CHAPTERS[id].slug}`;
 }

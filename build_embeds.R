@@ -3,7 +3,8 @@
 # pages (index_{chapter}_{region}.html). Edit the dev page, run this, paste the
 # result into Drupal. Run from the repo root; no packages needed.
 #
-# Covers the chapter pages only (the ones with a .fa-scrolly block). The landing
+# Covers the chapter pages only (the ones with a .fa-scrolly block; the embed holds
+# all the page text below the title <h2>, up to the .fa-nav div). The landing
 # and methodology pages are not touched.
 
 # wd1 <- "C:/Users/cdietrich/EU Institute for Security Studies/EDITORIAL TEAM - reports/2026_11 Actors in the MEA/graphics"
@@ -94,18 +95,25 @@ for (f in dev_files) {
   region  <- toupper(sub("^index_([a-z]+)_([a-z]+)\\.html$", "\\2", nm))
   id      <- paste0(region, "_", chapter)
   
-  # the block = from the .fa-scrolly div up to (not including) the main.js script tag
-  blk <- cut_block(read_lines(f), '<div class="fa-scrolly"', 'src="js/main.js"')
-  if (is.null(blk)) {
-    warning(nm, ": could not find the .fa-scrolly block or the main.js script; skipped")
+  # the block = all the text of the page except its title: everything after the
+  # title <h2> (key points, intro, the .fa-scrolly chart, closing text, references)
+  # up to (not including) the .fa-nav div. The title, breadcrumb and nav stay out.
+  lines  <- read_lines(f)
+  h2     <- grep("<h2", lines, fixed = TRUE)[1]
+  h2_end <- if (is.na(h2)) NA else h2 - 1 + grep("</h2>", lines[h2:length(lines)], fixed = TRUE)[1]
+  nav    <- grep('<div class="fa-nav"', lines, fixed = TRUE)[1]
+  if (is.na(h2_end) || is.na(nav) || nav <= h2_end ||
+      !any(grepl('<div class="fa-scrolly"', lines, fixed = TRUE))) {
+    warning(nm, ": could not find the title <h2>, the .fa-scrolly block or the .fa-nav div; skipped")
     next
   }
-  blk    <- drop_trailing_blank(blk)
-  blk[1] <- sub("^ +", "", blk[1])
+  blk <- lines[(h2_end + 1):(nav - 1)]
+  # the page's own <link> tags and main.js script are replaced by the absolute ones below
+  blk <- blk[!grepl("<link rel=", blk, fixed = TRUE) & !grepl('src="js/main.js"', blk, fixed = TRUE)]
   # no blank lines inside the block: Drupal turns them into stray <p>/<br> between
   # the steps and headings, which adds space and breaks `.fa-step + h3`
-  blk    <- blk[nzchar(blk)]
-
+  blk <- dedent(blk[nzchar(blk)])
+  
   # every data-step id must have an entry in js/steps/{REGION}_{chapter}.js
   txt  <- paste(blk, collapse = "\n")
   ids  <- unique(sub('data-step="([^"]+)"', "\\1",
@@ -124,7 +132,7 @@ for (f in dev_files) {
   out <- c(
     sprintf("<!-- Levers of influence | %s | %s", region_names[[region]], chapter),
     sprintf("     Generated from %s by build_embeds.R: edit the dev page and rebuild, not this file.", nm),
-    "     Paste into the Drupal body (source mode). The intro text is typed into the body outside this block. -->",
+    "     Paste into the Drupal body (source mode). Holds all the page text below the title; the title is set in Drupal. -->",
     "",
     '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Sans+Narrow:wght@400;700&display=swap" />',
     sprintf('<link rel="stylesheet" href="%s/css/fa.css" />', BASE),
@@ -137,6 +145,15 @@ for (f in dev_files) {
   finish(file.path(EMBED_DIR, paste0(id, ".html")), out, nm)
 }
 
+# a landing page with a .fa-scrolly block (Main findings) needs js/landing_scrolly.js
+# as well: the cut below stops at landing.js, so the tag is appended here
+add_scrolly <- function(blk) {
+  if (any(grepl('class="fa-scrolly"', blk, fixed = TRUE)) &&
+      !any(grepl("landing_scrolly.js", blk, fixed = TRUE)))
+    blk <- c(blk, sprintf('<script type="module" src="%s/js/landing_scrolly.js"></script>', BASE))
+  blk
+}
+
 # ── landing page: from its header comment to the landing.js script tag ──────
 f <- file.path(DEV_DIR, "index_landing.html")
 if (file.exists(f)) {
@@ -144,7 +161,7 @@ if (file.exists(f)) {
   if (is.null(blk)) {
     warning("index_landing.html: could not find the header comment or the landing.js script; skipped")
   } else {
-    blk <- absolutize(dedent(blk))
+    blk <- add_scrolly(absolutize(dedent(blk)))
     if (LANDING_DROP_H1) blk <- blk[!grepl("^\\s*<h1[ >].*</h1>\\s*$", blk, useBytes = TRUE)]
     check_relative("landing", blk)
     finish(file.path(EMBED_DIR, "landing.html"), blk, basename(f))
@@ -152,13 +169,12 @@ if (file.exists(f)) {
 }
 
 # ── landing page versions: from the header comment to the last script tag ────
-#   both end at the landing.js script tag; v3 then gets the landing_scrolly.js tag
-#   (Main findings scrollytelling) appended, so it is always in the embed
+#   both end at the landing.js script tag; add_scrolly() appends landing_scrolly.js
+#   (Main findings scrollytelling) when the page has the scrolly block
 landing_versions <- list(
   v2 = 'src="js/landing.js"',
   v3 = 'src="js/landing.js"'
 )
-landing_extra <- list(v3 = "landing_scrolly.js")
 for (v in names(landing_versions)) {
   f <- file.path(DEV_DIR, sprintf("index_landing_%s.html", v))
   if (!file.exists(f)) next
@@ -167,9 +183,7 @@ for (v in names(landing_versions)) {
     warning(basename(f), ": could not find the header comment or the ", landing_versions[[v]], " script; skipped")
     next
   }
-  blk <- absolutize(dedent(blk))
-  if (!is.null(landing_extra[[v]]))
-    blk <- c(blk, sprintf('<script type="module" src="%s/js/%s"></script>', BASE, landing_extra[[v]]))
+  blk <- add_scrolly(absolutize(dedent(blk)))
   if (LANDING_DROP_H1) blk <- blk[!grepl("^\\s*<h1[ >].*</h1>\\s*$", blk, useBytes = TRUE)]
   check_relative(paste0("landing_", v), blk)
   finish(file.path(EMBED_DIR, sprintf("landing_%s.html", v)), blk, basename(f))
