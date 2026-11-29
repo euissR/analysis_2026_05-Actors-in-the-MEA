@@ -102,7 +102,10 @@ for (f in dev_files) {
   }
   blk    <- drop_trailing_blank(blk)
   blk[1] <- sub("^ +", "", blk[1])
-  
+  # no blank lines inside the block: Drupal turns them into stray <p>/<br> between
+  # the steps and headings, which adds space and breaks `.fa-step + h3`
+  blk    <- blk[nzchar(blk)]
+
   # every data-step id must have an entry in js/steps/{REGION}_{chapter}.js
   txt  <- paste(blk, collapse = "\n")
   ids  <- unique(sub('data-step="([^"]+)"', "\\1",
@@ -149,11 +152,13 @@ if (file.exists(f)) {
 }
 
 # ── landing page versions: from the header comment to the last script tag ────
-#   v2 ends with landing.js; v3 adds landing_scrolly.js (Main findings scrollytelling)
+#   both end at the landing.js script tag; v3 then gets the landing_scrolly.js tag
+#   (Main findings scrollytelling) appended, so it is always in the embed
 landing_versions <- list(
   v2 = 'src="js/landing.js"',
-  v3 = 'src="js/landing_scrolly.js"'
+  v3 = 'src="js/landing.js"'
 )
+landing_extra <- list(v3 = "landing_scrolly.js")
 for (v in names(landing_versions)) {
   f <- file.path(DEV_DIR, sprintf("index_landing_%s.html", v))
   if (!file.exists(f)) next
@@ -163,6 +168,8 @@ for (v in names(landing_versions)) {
     next
   }
   blk <- absolutize(dedent(blk))
+  if (!is.null(landing_extra[[v]]))
+    blk <- c(blk, sprintf('<script type="module" src="%s/js/%s"></script>', BASE, landing_extra[[v]]))
   if (LANDING_DROP_H1) blk <- blk[!grepl("^\\s*<h1[ >].*</h1>\\s*$", blk, useBytes = TRUE)]
   check_relative(paste0("landing_", v), blk)
   finish(file.path(EMBED_DIR, sprintf("landing_%s.html", v)), blk, basename(f))

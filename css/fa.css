@@ -50,7 +50,8 @@ body {
 
 /* ── steps ──────────────────────────────────────────────────────────────── */
 
-.fa-step {
+/* base rule: was ".fa-step {" */
+.fa-scrolly .fa-step {
   margin: 0 0 60vh;
   opacity: 0.25;
   transition: opacity 0.3s ease;
@@ -313,10 +314,10 @@ body {
     padding: 0.9rem 1rem;
   }
 
-  .fa-step {
+  .fa-scrolly .fa-step {
     margin-bottom: 65vh;
   }
-
+  
   .fa-step + h3 {
     margin-top: 0;
   }
