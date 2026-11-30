@@ -252,7 +252,7 @@ export default {
       data: "soft_2_lang",
       rowKey: "actor",
       rows: ["EU", "FRA", "CHN", "RUS", "TUR"],
-      rowLabels: { EU: "EU Member States", FRA: "of which France" },
+      rowLabels: { EU: "EU Member States", FRA: "France" },
       labelWidth: 125,
       title: "Cultural and language institutes in Africa",
       subtitle:
