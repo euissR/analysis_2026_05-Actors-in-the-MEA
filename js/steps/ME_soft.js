@@ -273,8 +273,8 @@ export default {
       ],
       rowLabels: {
         EU: "EU Member States",
-        FRA: "of which France",
-        DEU: "of which Germany",
+        FRA: "France",
+        DEU: "Germany",
       },
       labelWidth: 150,
       title: "Cultural and language institutes in the Middle East and the Gulf",

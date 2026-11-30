@@ -101,7 +101,7 @@ export default {
       subtitle: (s) => {
         const parts = [];
         if (s.types?.length) parts.push("personnel deployed in 2025 (spikes)");
-        if (s.bases) parts.push("military bases (dots)");
+        if (s.bases) parts.push("military bases in 2025 (dots)");
         const text = parts.join(" and ");
         return text.charAt(0).toUpperCase() + text.slice(1);
       },

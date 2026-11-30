@@ -75,11 +75,11 @@ export default {
         bases: "mil_2_bases_{suffix}",
         pts: "mil_{suffix}_countries",
       },
-      title: "Foreign military presence in the Middle East and the Gulf (2025)",
+      title: "Foreign military presence in the Middle East and the Gulf",
       subtitle: (s) => {
         const parts = [];
         if (s.types?.length) parts.push("personnel deployed in 2025 (spikes)");
-        if (s.bases) parts.push("military bases (dots)");
+        if (s.bases) parts.push("military bases in 2025 (dots)");
         const text = parts.join(" and ");
         return text.charAt(0).toUpperCase() + text.slice(1);
       },
