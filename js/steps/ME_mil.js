@@ -78,12 +78,22 @@ export default {
       title: "Foreign military presence in the Middle East and the Gulf",
       subtitle: (s) => {
         const parts = [];
-        if (s.types?.length) parts.push("personnel deployed in 2025 (spikes)");
+        if (s.types?.length) {
+          // wording per deployment type; maps with other or several types keep the generic text
+          const typeText = {
+            Bilateral: "Bilateral personnel deployments in 2025 (spikes)",
+            UN: "Personnel deployed to UN peacekeeping missions in 2025 (spikes)",
+          };
+          parts.push(
+            (s.types.length === 1 && typeText[s.types[0]]) ||
+              "personnel deployed in 2025 (spikes)",
+          );
+        }
         if (s.bases) parts.push("military bases in 2025 (dots)");
         const text = parts.join(" and ");
         return text.charAt(0).toUpperCase() + text.slice(1);
       },
-      source: "Data: IISS, <i>The Military Balance 2026</i>",
+      source: "Data: IISS, The Military Balance 2026",
       allLabel: "All actors",
       keyBases: "Military base (colour: actor)",
       spikeK: 0.01, // the Gulf deployments are 2-3 times the African ones

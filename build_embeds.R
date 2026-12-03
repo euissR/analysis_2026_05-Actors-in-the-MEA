@@ -4,7 +4,7 @@
 # result into Drupal. Run from the repo root; no packages needed.
 #
 # Covers the chapter pages only (the ones with a .fa-scrolly block; the embed holds
-# all the page text below the title <h2>, up to the .fa-nav div). The landing
+# all the page text below the title <h2>, plus the .fa-crumb and .fa-nav divs). The landing
 # and methodology pages are not touched.
 
 # wd1 <- "C:/Users/cdietrich/EU Institute for Security Studies/EDITORIAL TEAM - reports/2026_11 Actors in the MEA/graphics"
@@ -97,7 +97,9 @@ for (f in dev_files) {
   
   # the block = all the text of the page except its title: everything after the
   # title <h2> (key points, intro, the .fa-scrolly chart, closing text, references)
-  # up to (not including) the .fa-nav div. The title, breadcrumb and nav stay out.
+  # up to (not including) the .fa-nav div. The breadcrumb (.fa-crumb, above the
+  # title on the dev page) and the nav bar (.fa-nav) are empty divs that nav.js
+  # fills; they are put back at the top and the end of the embed below.
   lines  <- read_lines(f)
   h2     <- grep("<h2", lines, fixed = TRUE)[1]
   h2_end <- if (is.na(h2)) NA else h2 - 1 + grep("</h2>", lines[h2:length(lines)], fixed = TRUE)[1]
@@ -108,12 +110,18 @@ for (f in dev_files) {
     next
   }
   blk <- lines[(h2_end + 1):(nav - 1)]
+  crumb_div <- sub("^ +", "", lines[grep('<div class="fa-crumb"', lines, fixed = TRUE)[1]])
+  nav_div   <- sub("^ +", "", lines[nav])
+  if (is.na(crumb_div)) {
+    warning(nm, ": no .fa-crumb div on the dev page, so the embed has no breadcrumb")
+    crumb_div <- character(0)
+  }
   # the page's own <link> tags and main.js script are replaced by the absolute ones below
   blk <- blk[!grepl("<link rel=", blk, fixed = TRUE) & !grepl('src="js/main.js"', blk, fixed = TRUE)]
   # no blank lines inside the block: Drupal turns them into stray <p>/<br> between
   # the steps and headings, which adds space and breaks `.fa-step + h3`
   blk <- dedent(blk[nzchar(blk)])
-  
+
   # every data-step id must have an entry in js/steps/{REGION}_{chapter}.js
   txt  <- paste(blk, collapse = "\n")
   ids  <- unique(sub('data-step="([^"]+)"', "\\1",
@@ -137,7 +145,9 @@ for (f in dev_files) {
     '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Sans+Narrow:wght@400;700&display=swap" />',
     sprintf('<link rel="stylesheet" href="%s/css/fa.css" />', BASE),
     "",
+    crumb_div,
     blk,
+    nav_div,
     "",
     sprintf('<script type="module" src="%s/js/main.js"></script>', BASE)
   )

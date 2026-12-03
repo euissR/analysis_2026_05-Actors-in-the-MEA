@@ -60,6 +60,11 @@
 //   intro fn 2     deleted (Yemen footnote); the footnotes are now 1-4 (FDI 2, ODA 3, China 4)
 //   footnotes      all footnotes and captions on the charts are drafts, from the source document
 
+import { pageHref } from "../chapters.js";
+
+// link to the methodological notes (dev and prod address come from chapters.js)
+const NOTE = `<a href="${pageHref("methodology")}">methodological note</a>`;
+
 const P1 = "2019\u201321";
 const P2 = "2022\u201324";
 // long forms for what is shown; P1/P2 stay as they are because they match the period column in the data
@@ -117,12 +122,12 @@ const GEO_SHORT = { [HI]: "High income", [LM]: "Lower and middle income" };
 
 // footnotes: one per section (editors' revision, November 2026)
 const FDI_NOTE =
-  "Figures show average year-end net inward FDI positions in current USD for 2019–2021 and 2022–2024, not investment flows. Positions are attributed to immediate rather than ultimate investors. Official host data are used where available, otherwise counterpart-derived estimates; missing years are excluded from averages. Comparability is affected by Saudi Arabia’s switch to counterpart-derived data in 2024 and incomplete bilateral reporting. For details see methodological note.";
+  `Figures show average year-end net inward FDI positions in current USD for 2019–2021 and 2022–2024, not investment flows. Positions are attributed to immediate rather than ultimate investors. Official host data are used where available, otherwise counterpart-derived estimates; missing years are excluded from averages. Comparability is affected by Saudi Arabia’s switch to counterpart-derived data in 2024 and incomplete bilateral reporting. For details see ${NOTE}.`;
 const ODA_NOTE =
   "ODA dataset covers exclusively lower- and middle-income economies. Donor rankings refer only to selected reporting actors. The regional aggregate excludes country-coded Iran but retains regional and unspecified allocations. Saudi Arabia is included in regional comparisons but excluded from country-level analysis because recipient-level allocations are unavailable.";
 const DEBT_CORE =
   "Figures show public and publicly guaranteed external debt owed to bilateral creditors at end-2019 and end-2024, in current USD. The sample covers Iraq, Jordan, Lebanon, Syria and Yemen; Palestine* is not covered. Data gaps and largely frozen debt positions complicate comparisons for Syria and Yemen.";
-const DEBT_NOTE = `${DEBT_CORE} For details see methodological note.`;
+const DEBT_NOTE = `${DEBT_CORE} For details see ${NOTE}.`;
 const TERMS_NOTE =
   "Concessional debt follows the World Bank definition of an original grant element of at least 35%. The shares of concessional debt in the text are calculated against the world totals of bilateral PPG debt. Creditor-level concessional shares are calculated against total bilateral PPG stocks. Where concessionality observations are missing, the resulting shares represent minimum recorded estimates rather than directly comparable portfolio averages.";
 const FLOW_NOTE =
@@ -433,7 +438,7 @@ export default {
       chart: "debtstock",
       state: {
         highlight: ["GCC"],
-        footnote: `${DEBT_CORE} The chart shows the Gulf as one aggregate; Saudi Arabia, Kuwait and the UAE are reported separately in the source. For details see methodological note.`,
+        footnote: `${DEBT_CORE} The chart shows the Gulf as one aggregate; Saudi Arabia, Kuwait and the UAE are reported separately in the source. For details see ${NOTE}.`,
       },
     },
     debt_terms: {

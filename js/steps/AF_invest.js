@@ -56,6 +56,11 @@
 //                  longer stretches the axis (periodRange.js)
 //   Gulf states    the individual Gulf states (Saudi Arabia, UAE, Qatar, Kuwait) share the Gulf colour
 
+import { pageHref } from "../chapters.js";
+
+// link to the methodological notes (dev and prod address come from chapters.js)
+const NOTE = `<a href="${pageHref("methodology")}">methodological note</a>`;
+
 const P1 = "2019\u201321";
 const P2 = "2022\u201324";
 // long forms for what is shown; P1/P2 stay as they are because they match the period column in the data
@@ -79,21 +84,21 @@ const GEO_SHORT = {
 
 // sources: editors' revision, November 2026
 const SRC_FDI =
-  "IMF, ‘Direct Investment Positions by Counterpart Economy’; World Bank, World Development Indicators. Figures show average year-end net inward FDI stocks, in current USD, attributed to immediate rather than ultimate investors. Official host data are used where available, otherwise counterpart-derived estimates; positions are averaged over observed years. * 2022–2024: eight economies switch from official to counterpart-derived data in 2023 or 2024, so changes should be interpreted cautiously. In particular, Gulf positions may be understated due to reporting gaps. For details see methodological note.";
+  `IMF, ‘Direct Investment Positions by Counterpart Economy’; World Bank, World Development Indicators. Figures show average year-end net inward FDI stocks, in current USD, attributed to immediate rather than ultimate investors. Official host data are used where available, otherwise counterpart-derived estimates; positions are averaged over observed years. * 2022–2024: eight economies switch from official to counterpart-derived data in 2023 or 2024, so changes should be interpreted cautiously. For details see ${NOTE}.`;
 const SRC_NETODA =
-  "OECD Development Assistance Committee, DAC2A, DAC2B, DAC3A databases. Figures show net ODA disbursements, summed over 2019–2021 and 2022–2024, in constant 2024 USD. Africa totals exclude Saint Helena but include regional and unspecified allocations. Europe comprises the EU27 and EU institutions; ‘Other bilateral’ covers 13 additional donors, including the UK, Canada, Norway and Switzerland. For details see methodological note.";
+  `OECD Development Assistance Committee, DAC2A, DAC2B, DAC3A databases. Figures show net ODA disbursements, summed over 2019–2021 and 2022–2024, in constant 2024 USD. Africa totals exclude Saint Helena but include regional and unspecified allocations. Europe comprises the EU27 and EU institutions; ‘Other bilateral’ covers 13 additional donors, including the UK, Canada, Norway and Switzerland. For details see ${NOTE}.`;
 const SRC_GROSS =
-  "OECD Development Assistance Committee, DAC2A, DAC2B, DAC3A databases. Figures show gross official finance (ODA and OOF grants and gross loan disbursements, excluding OOF equity) summed over 2019–2021 and 2022–2024, in constant 2024 USD. Africa totals exclude Saint Helena but include regional and unspecified allocations. Europe comprises the EU27 and EU institutions; ‘Other bilateral’ covers 13 additional donors, including the UK, Canada, Norway and Switzerland. For details see methodological note.";
+  `OECD Development Assistance Committee, DAC2A, DAC2B, DAC3A databases. Figures show gross official finance (ODA and OOF grants and gross loan disbursements, excluding OOF equity) summed over 2019–2021 and 2022–2024, in constant 2024 USD. Africa totals exclude Saint Helena but include regional and unspecified allocations. Europe comprises the EU27 and EU institutions; ‘Other bilateral’ covers 13 additional donors, including the UK, Canada, Norway and Switzerland. For details see ${NOTE}.`;
 const SRC_CHINA =
-  "AidData, 2025, ‘China’s Loans and Grants to Low- and Middle-Income Countries’, Version 1.0 (released 18 November 2025). Figures show adjusted project-level Chinese official finance commitments for 2019–2023, in constant 2023 USD, including ODA-like, OOF-like and unclassified financing. Commitments represent funding agreed rather than actual disbursements and are not directly comparable with OECD disbursement figures or donor rankings. For details see methodological note.";
+  `AidData, 2025, ‘China’s Loans and Grants to Low- and Middle-Income Countries’, Version 1.0 (released 18 November 2025). Figures show adjusted project-level Chinese official finance commitments for 2019–2023, in constant 2023 USD, including ODA-like, OOF-like and unclassified financing. Commitments represent funding agreed rather than actual disbursements and are not directly comparable with OECD disbursement figures or donor rankings. For details see ${NOTE}.`;
 const SRC_GEO =
-  "OECD Development Assistance Committee, DAC2A, DAC2B, DAC3A databases. AidData, 2025, ‘China’s Loans and Grants to Low- and Middle-Income Countries’, Version 1.0 (released 18 November 2025). Figures show gross official finance (ODA and OOF grants and gross loan disbursements, excluding OOF equity) summed over 2019–2021 and 2022–2024, in constant 2024 USD. Europe comprises the EU27 and EU institutions. Country-coded flows are those allocated to individual African recipient countries, excluding regional and unspecified allocations. Saudi Arabia is excluded from the geographic breakdown because its reported flows are available only at the Africa-wide level. For details see methodological note.";
+  `OECD Development Assistance Committee, DAC2A, DAC2B, DAC3A databases. AidData, 2025, ‘China’s Loans and Grants to Low- and Middle-Income Countries’, Version 1.0 (released 18 November 2025). Figures show gross official finance (ODA and OOF grants and gross loan disbursements, excluding OOF equity) summed over 2019–2021 and 2022–2024, in constant 2024 USD. Europe comprises the EU27 and EU institutions. Country-coded flows are those allocated to individual African recipient countries, excluding regional and unspecified allocations. Saudi Arabia is excluded from the geographic breakdown because its reported flows are available only at the Africa-wide level. For details see ${NOTE}.`;
 const SRC_CONTEXT =
-  "OECD Development Assistance Committee, DAC2A, DAC2B, DAC3A databases. Figures show gross official finance (ODA and OOF grants and gross loan disbursements, excluding OOF equity), summed over 2019–2021 and 2022–2024 in constant 2024 USD. Africa totals exclude Saint Helena but retain regional and unspecified allocations. For details see methodological note. *Donors comprise sovereign donors and EU institutions.";
+  `OECD Development Assistance Committee, DAC2A, DAC2B, DAC3A databases. Figures show gross official finance (ODA and OOF grants and gross loan disbursements, excluding OOF equity), summed over 2019–2021 and 2022–2024 in constant 2024 USD. Africa totals exclude Saint Helena but retain regional and unspecified allocations. For details see ${NOTE}. *Donors comprise sovereign donors and EU institutions.`;
 const SRC_DEBTSTOCK =
-  "Data: World Bank, ‘International Debt Statistics’. Figures show outstanding bilateral debt stocks in current USD. Total recorded debt owed to all bilateral creditors was $150.0 billion at end-2019 and $148.7 billion at end-2024. *Data is unavailable for Libya, Namibia, Seychelles and South Sudan. A reporting break affecting UAE–Egypt debt positions materially affects comparisons between 2019 and 2024. For details see methodological note.";
+  `Data: World Bank, ‘International Debt Statistics’. Figures show outstanding bilateral debt stocks in current USD. Total recorded debt owed to all bilateral creditors was $150.0 billion at end-2019 and $148.7 billion at end-2024. *Data is unavailable for Libya, Namibia, Seychelles and South Sudan. A reporting break affecting UAE–Egypt debt positions materially affects comparisons between 2019 and 2024. For details see ${NOTE}.`;
 const SRC_DEBTFLOWS =
-  "Data: World Bank, ‘International Debt Statistics’. Figures show annual bilateral loan disbursements minus principal repayments, averaged over each three-year period, in current USD. Negative values indicate that repayments to a creditor exceeded new lending from that creditor. Unlike debt stocks, these figures measure financing flows. For details see methodological note.";
+  `Data: World Bank, ‘International Debt Statistics’. Figures show annual bilateral loan disbursements minus principal repayments, averaged over each three-year period, in current USD. Negative values indicate that repayments to a creditor exceeded new lending from that creditor. Unlike debt stocks, these figures measure financing flows. For details see ${NOTE}.`;
 const SRC_DEBTTERMS =
   "Data: World Bank, ‘International Debt Statistics’. Monetary values are in current USD. Concessional debt is defined as having an original grant element of at least 35%. Incomplete reporting limits comparability across creditors. Recorded debt amounts may understate actual portfolios, while concessional shares may not represent creditors’ full lending portfolios.";
 const FDI_GEO_LABELS = {
@@ -539,7 +544,7 @@ export default {
       state: {
         highlight: ["GCC", "IND"],
         footnote:
-          "Gulf positions should be treated as lower bounds: only Kuwait, of the six Gulf states, reports outward positions to the IMF, leaving other bilateral relationships observable only where the African host reports them.",
+          "Gulf positions as lower bounds: only Kuwait, of the six Gulf states, reports outward positions to the IMF, leaving other bilateral relationships observable only where the African host reports them.",
       },
     },
     fdi_scale_stable: {
