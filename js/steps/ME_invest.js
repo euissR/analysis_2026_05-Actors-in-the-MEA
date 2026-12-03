@@ -60,11 +60,6 @@
 //   intro fn 2     deleted (Yemen footnote); the footnotes are now 1-4 (FDI 2, ODA 3, China 4)
 //   footnotes      all footnotes and captions on the charts are drafts, from the source document
 
-import { pageHref } from "../chapters.js";
-
-// link to the methodological notes (dev and prod address come from chapters.js)
-const NOTE = `<a href="${pageHref("methodology")}">methodological note</a>`;
-
 const P1 = "2019\u201321";
 const P2 = "2022\u201324";
 // long forms for what is shown; P1/P2 stay as they are because they match the period column in the data
@@ -80,7 +75,8 @@ const SRC_OECD =
   "Data: OECD DAC (DAC2A, DAC2B, DAC3A), USD at constant 2024 prices; cumulative three-year totals.";
 const SRC_AIDDATA =
   "Data: AidData, 2025, ‘China’s Loans and Grants to Low- and Middle-Income Countries’, Version 1.0 (released 18 November 2025). Project-level commitments at constant 2023 prices, 2019–2023.";
-const SRC_DEBT = "Data: World Bank, ‘International Debt Statistics’. Current USD.";
+const SRC_DEBT =
+  "Data: World Bank, ‘International Debt Statistics’. Current USD.";
 
 const FDI_ACTORS = ["EU", "USA", "GCC", "CHN", "IND", "JPN", "KOR"];
 const GULF_STATES = ["KWT", "ARE", "SAU", "QAT", "BHR", "OMN"];
@@ -122,12 +118,12 @@ const GEO_SHORT = { [HI]: "High income", [LM]: "Lower and middle income" };
 
 // footnotes: one per section (editors' revision, November 2026)
 const FDI_NOTE =
-  `Figures show average year-end net inward FDI positions in current USD for 2019–2021 and 2022–2024, not investment flows. Positions are attributed to immediate rather than ultimate investors. Official host data are used where available, otherwise counterpart-derived estimates; missing years are excluded from averages. Comparability is affected by Saudi Arabia’s switch to counterpart-derived data in 2024 and incomplete bilateral reporting. For details see ${NOTE}.`;
+  "Figures show average year-end net inward FDI positions in current USD for 2019–2021 and 2022–2024, not investment flows. Positions are attributed to immediate rather than ultimate investors. Official host data are used where available, otherwise counterpart-derived estimates; missing years are excluded from averages. Comparability is affected by Saudi Arabia’s switch to counterpart-derived data in 2024 and incomplete bilateral reporting. For details see methodological note.";
 const ODA_NOTE =
   "ODA dataset covers exclusively lower- and middle-income economies. Donor rankings refer only to selected reporting actors. The regional aggregate excludes country-coded Iran but retains regional and unspecified allocations. Saudi Arabia is included in regional comparisons but excluded from country-level analysis because recipient-level allocations are unavailable.";
 const DEBT_CORE =
   "Figures show public and publicly guaranteed external debt owed to bilateral creditors at end-2019 and end-2024, in current USD. The sample covers Iraq, Jordan, Lebanon, Syria and Yemen; Palestine* is not covered. Data gaps and largely frozen debt positions complicate comparisons for Syria and Yemen.";
-const DEBT_NOTE = `${DEBT_CORE} For details see ${NOTE}.`;
+const DEBT_NOTE = `${DEBT_CORE} For details see methodological note.`;
 const TERMS_NOTE =
   "Concessional debt follows the World Bank definition of an original grant element of at least 35%. The shares of concessional debt in the text are calculated against the world totals of bilateral PPG debt. Creditor-level concessional shares are calculated against total bilateral PPG stocks. Where concessionality observations are missing, the resulting shares represent minimum recorded estimates rather than directly comparable portfolio averages.";
 const FLOW_NOTE =
@@ -144,7 +140,8 @@ export default {
       geos: [HI, LM],
       geoLabels: GEO_LABELS,
       geoLabelsShort: GEO_SHORT,
-      title: "Who are the largest recorded foreign investors across the Middle East and the Gulf?",
+      title:
+        "Who are the largest recorded foreign investors across the Middle East and the Gulf?",
       subtitle:
         "Share of recorded inward FDI stock by counterpart, 2019–2021 and 2022–2024 averages",
       source: SRC_FDI,
@@ -392,7 +389,10 @@ export default {
         footnote: ODA_NOTE,
       },
     },
-    oda_turkiye: { chart: "netoda", state: { highlight: ["TUR"], footnote: ODA_NOTE } },
+    oda_turkiye: {
+      chart: "netoda",
+      state: { highlight: ["TUR"], footnote: ODA_NOTE },
+    },
     oda_loans: {
       chart: "gross",
       state: {
@@ -438,7 +438,7 @@ export default {
       chart: "debtstock",
       state: {
         highlight: ["GCC"],
-        footnote: `${DEBT_CORE} The chart shows the Gulf as one aggregate; Saudi Arabia, Kuwait and the UAE are reported separately in the source. For details see ${NOTE}.`,
+        footnote: `${DEBT_CORE} The chart shows the Gulf as one aggregate; Saudi Arabia, Kuwait and the UAE are reported separately in the source. For details see methodological note.`,
       },
     },
     debt_terms: {
